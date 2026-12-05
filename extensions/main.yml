@@ -1,0 +1,38 @@
+# List of Extensions
+# YAML Example
+
+project:
+  name: List of Extensions
+  version: 1.0.0
+  description: A repository containing examples of different file formats.
+
+author:
+  name: Tarzarov588
+  platform: GitHub
+
+settings:
+  enabled: true
+  debug: false
+  language: English
+
+languages:
+  - Python
+  - Java
+  - C
+  - C++
+  - JavaScript
+  - TypeScript
+  - Rust
+
+extensions:
+  python: .py
+  java: .java
+  c: .c
+  cpp: .cpp
+  javascript: .js
+  typescript: .ts
+  rust: .rs
+
+metadata:
+  license: MIT
+  format: YAML
