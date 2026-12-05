@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project>
+    <name>List of Extensions</name>
+    <version>1.0.0</version>
+    <description>
+        A repository containing examples of different file formats.
+    </description>
+
+    <author>
+        <name>Tarzarov588</name>
+        <platform>GitHub</platform>
+    </author>
+
+    <settings>
+        <enabled>true</enabled>
+        <debug>false</debug>
+        <encoding>UTF-8</encoding>
+    </settings>
+
+    <languages>
+        <language extension=".py">Python</language>
+        <language extension=".java">Java</language>
+        <language extension=".c">C</language>
+        <language extension=".cpp">C++</language>
+        <language extension=".js">JavaScript</language>
+        <language extension=".ts">TypeScript</language>
+        <language extension=".rs">Rust</language>
+    </languages>
+</project>
