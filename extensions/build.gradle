@@ -1,0 +1,45 @@
+/*
+ * List of Extensions
+ * Gradle Build Example
+ */
+
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.tarzarov588'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.0'
+}
+
+application {
+    mainClass = 'Main'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+tasks.register('hello') {
+    group = 'example'
+    description = 'Displays a greeting message.'
+
+    doLast {
+        println 'Hello, World!'
+        println "Project: ${project.name}"
+        println "Version: ${project.version}"
+    }
+}
