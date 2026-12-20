@@ -113,3 +113,108 @@ Thank you for helping expand the List of Extensions project!
 **Repository:** [tarzarov588/list-of-extensions](https://github.com/tarzarov588/list-of-extensions)
 
 **Maintained by:** Tarzarov588
+
+VERSÃO ptBR:
+
+# List of Extensions
+
+**Uma coleção de extensões de arquivos e exemplos para diferentes linguagens de programação, linguagens de marcação, formatos de configuração e outras tecnologias.**
+
+---
+
+## Sobre
+
+List of Extensions é um repositório de código aberto que reúne arquivos com diferentes extensões, ajudando desenvolvedores a identificar, explorar e compreender diferentes formatos de arquivos.
+
+O repositório contém exemplos de diversas linguagens de programação e tecnologias.
+
+## Estrutura do Repositório
+
+    list-of-extensions/
+    ├── .github/
+    │   └── workflows/
+    │       └── list.yml
+    ├── extensions/
+    │   ├── (arquivos de exemplo)
+    │   └── ...
+    ├── LICENSE
+    ├── README.md
+    └── README-EN.md
+
+## Categorias
+
+O repositório inclui extensões de várias categorias:
+
+- Linguagens de programação
+- Linguagens de marcação
+- Folhas de estilo
+- Arquivos de configuração
+- Arquivos de banco de dados
+- Arquivos de compilação e desenvolvimento
+- Formatos de dados
+- Outros formatos de arquivos
+
+## Como utilizar
+
+1. Abra o diretório `extensions/`.
+2. Encontre a extensão desejada.
+3. Abra o arquivo de exemplo correspondente.
+4. Explore seu conteúdo.
+
+## Lançamentos
+
+O projeto utiliza versões numeradas para organizar atualizações e novas adições.
+
+**Versão em desenvolvimento:** `9.0.12`
+
+Consulte a seção Releases do GitHub para encontrar as versões publicadas.
+
+## Como contribuir
+
+Contribuições são bem-vindas!
+
+Qualquer pessoa pode sugerir uma nova extensão de arquivo para inclusão no List of Extensions.
+
+### Como enviar uma sugestão
+
+Para sugerir uma nova extensão:
+
+1. Acesse a página de [Issues](https://github.com/Abecaz-Corporation-EN/list-of-extensions/issues).
+2. Crie uma nova Issue.
+3. Explique qual extensão de arquivo deseja adicionar.
+4. Forneça um arquivo de exemplo ou seu conteúdo.
+5. Explique qual linguagem de programação, tecnologia ou formato utiliza essa extensão.
+6. Envie sua Issue e aguarde a análise.
+
+### Processo de aprovação
+
+Todas as sugestões serão analisadas pelo responsável pelo repositório.
+
+- As sugestões poderão ser aprovadas ou rejeitadas.
+- As extensões aprovadas poderão ser adicionadas à lista oficial.
+- O responsável pelo repositório será encarregado de atualizar a lista.
+- O envio de uma Issue não garante sua aprovação.
+
+### Exemplo de sugestão
+
+**Nome do arquivo:** `main.example`
+
+**Linguagem/Formato:** Example Language
+
+**Descrição:** Uma extensão de arquivo utilizada pela Example Language.
+
+**Conteúdo de exemplo:**
+
+    Hello, World!
+
+Obrigado por ajudar a expandir o projeto List of Extensions!
+
+## Licença
+
+Consulte o arquivo [LICENSE](LICENSE) para obter informações sobre o licenciamento.
+
+---
+
+**Repositório:** [Abecaz-Corporation-EN/list-of-extensions](https://github.com/Abecaz-Corporation-EN/list-of-extensions)
+
+**Mantido por:** Abecáz Corporation EN, tarzarov588
