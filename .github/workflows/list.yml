@@ -1,0 +1,68 @@
+name: Update Examples Counter
+
+on:
+  push:
+    paths:
+      - 'extensions/**'
+      - '.github/workflows/list.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-counter:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Count examples
+        id: count
+        run: |
+          COUNT=$(find extensions -type f | wc -l)
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+
+      - name: Update README-EN badge
+        env:
+          COUNT: ${{ steps.count.outputs.count }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+
+          count = os.environ["COUNT"]
+
+          with open("README-EN.md", "r", encoding="utf-8") as f:
+              content = f.read()
+
+          badge = (
+              f"![Current examples in repository]"
+              f"(https://img.shields.io/badge/"
+              f"Current%20examples%20in%20repository-"
+              f"{count}-blue?style=for-the-badge)"
+          )
+
+          content = re.sub(
+              r'<!-- EXAMPLES_BADGE -->.*?(?=\n|$)',
+              f'<!-- EXAMPLES_BADGE -->\n{badge}',
+              content,
+              flags=re.DOTALL
+          )
+
+          with open("README-EN.md", "w", encoding="utf-8") as f:
+              f.write(content)
+          PY
+
+      - name: Commit README-EN update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README-EN.md
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update examples counter"
+            git push
+          fi
