@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - 'extensions/**'
+      - '.github/workflows/list.yml'
+
   workflow_dispatch:
 
 permissions:
@@ -13,6 +15,7 @@ permissions:
 
 jobs:
   update-counter:
+    name: Update Repository Examples Count
     runs-on: ubuntu-latest
 
     steps:
@@ -26,9 +29,17 @@ jobs:
         id: count
         shell: bash
         run: |
-          COUNT=$(find extensions -type f | wc -l | tr -d ' ')
+          if [ -d "extensions" ]; then
+            COUNT=$(find extensions -type f | wc -l | tr -d ' ')
+          else
+            COUNT=0
+          fi
+
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
-          echo "Examples found: $COUNT"
+
+          echo "=============================="
+          echo "Current examples: $COUNT"
+          echo "=============================="
 
       - name: Update README-EN badge
         env:
@@ -40,22 +51,23 @@ jobs:
           import re
 
           count = os.environ["COUNT"]
-
-          with open("README-EN.md", "r", encoding="utf-8") as f:
-              content = f.read()
+          marker = "<!-- EXAMPLES_BADGE -->"
 
           badge = (
-              f"![Current examples in repository]"
-              f"(https://img.shields.io/badge/"
-              f"Current%20examples%20in%20repository-"
+              "![Current examples in repository]"
+              "(https://img.shields.io/badge/"
+              "Current%20examples%20in%20repository-"
               f"{count}-blue?style=for-the-badge)"
           )
 
-          marker = "<!-- EXAMPLES_BADGE -->"
+          with open("README-EN.md", "r", encoding="utf-8") as file:
+              content = file.read()
+
+          pattern = r"<!-- EXAMPLES_BADGE -->[^\n]*(?:\n(?!<!--)[^\n]*)?"
 
           if marker in content:
               content = re.sub(
-                  r"<!-- EXAMPLES_BADGE -->[^\n]*",
+                  pattern,
                   marker + "\n" + badge,
                   content,
                   count=1
@@ -63,22 +75,23 @@ jobs:
           else:
               content = content.rstrip() + "\n\n" + marker + "\n" + badge + "\n"
 
-          with open("README-EN.md", "w", encoding="utf-8") as f:
-              f.write(content)
+          with open("README-EN.md", "w", encoding="utf-8") as file:
+              file.write(content)
 
-          print(f"Examples: {count}")
+          print(f"README-EN.md updated: {count} examples")
           PY
 
       - name: Commit README-EN update
+        shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add README-EN.md
 
-          if ! git diff --cached --quiet; then
+          if git diff --cached --quiet; then
+            echo "No README changes required."
+          else
             git commit -m "Update examples counter"
             git push origin HEAD:main
-          else
-            echo "README-EN is already up to date."
           fi
