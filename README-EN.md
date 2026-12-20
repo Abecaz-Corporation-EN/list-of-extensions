@@ -6,7 +6,8 @@
 ![GitHub last commit](https://img.shields.io/github/last-commit/tarzarov588/list-of-extensions?style=for-the-badge)
 ![GitHub release](https://img.shields.io/github/v/release/tarzarov588/list-of-extensions?style=for-the-badge)
 ![GitHub license](https://img.shields.io/github/license/tarzarov588/list-of-extensions?style=for-the-badge)
-![Current examples in repository](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2Ftarzarov588%2Flist-of-extensions%2Fcontents%2Fextensions&query=%24.length&label=Current%20examples%20in%20repository&style=for-the-badge)
+<!-- EXAMPLES_BADGE -->
+![Current examples in repository](https://img.shields.io/badge/Current%20examples%20in%20repository-0-blue?style=for-the-badge)
 
 **A collection of file extensions and example files for different programming languages, markup languages, configuration formats and other technologies.**
 
