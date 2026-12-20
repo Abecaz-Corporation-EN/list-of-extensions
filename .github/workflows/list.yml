@@ -16,8 +16,91 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4name: Update Examples Counter
 
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'extensions/**'
+      - '.github/workflows/list.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-counter:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Count examples
+        id: count
+        shell: bash
+        run: |
+          COUNT=$(find extensions -type f | wc -l | tr -d ' ')
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "Examples found: $COUNT"
+
+      - name: Update README-EN badge
+        env:
+          COUNT: ${{ steps.count.outputs.count }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+
+          count = os.environ["COUNT"]
+
+          with open("README-EN.md", "r", encoding="utf-8") as file:
+              content = file.read()
+
+          badge = (
+              f"![Current examples in repository]"
+              f"(https://img.shields.io/badge/"
+              f"Current%20examples%20in%20repository-"
+              f"{count}-blue?style=for-the-badge)"
+          )
+
+          pattern = r'<!-- EXAMPLES_BADGE -->.*?(?=\n|$)'
+
+          if re.search(pattern, content, flags=re.DOTALL):
+              content = re.sub(
+                  pattern,
+                  f"<!-- EXAMPLES_BADGE -->\n{badge}",
+                  content,
+                  count=1,
+                  flags=re.DOTALL
+              )
+          else:
+              content = content.rstrip() + "\n\n<!-- EXAMPLES_BADGE -->\n" + badge + "\n"
+
+          with open("README-EN.md", "w", encoding="utf-8") as file:
+              file.write(content)
+
+          print(f"Updated examples badge: {count}")
+          PY
+
+      - name: Commit README-EN update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README-EN.md
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update examples counter"
+            git push origin HEAD:main
+          else
+            echo "README-EN is already up to date."
+          fi
       - name: Count examples
         id: count
         run: |
