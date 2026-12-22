@@ -1,0 +1,11 @@
+    @ECHO OFF
+    TITLE BAT-AND Example
+
+    ECHO Hello, Android!
+    ECHO Welcome to BAT-AND.
+
+    SET NAME=Android
+    ECHO Platform: %NAME%
+
+    PAUSE
+    EXIT
